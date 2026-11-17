@@ -576,7 +576,6 @@ export class NotesComponent implements OnInit, OnDestroy, AfterViewChecked {
       const instance = Bricks({ container: node, packed: 'data-packed', sizes: sizes, position: false });
       instance.pack()
     }
-    window.onresize = () => { if (this.Shared.noteViewType.value === 'list') this.Shared.noteViewType.next('grid') }
     //? we align the titles to the masonry width
     this.title.forEach(el => {
       if (this.Shared.noteViewType.value === 'list') el.nativeElement.style.maxWidth = masonryWidth
@@ -1511,8 +1510,8 @@ export class NotesComponent implements OnInit, OnDestroy, AfterViewChecked {
   }
   //? tooltip  -----------------------------------------------------------
 
-  Ttbutton?: HTMLDivElement // used in moreMenu.openLabelMenu
-  openTooltip(button: HTMLDivElement, tooltipEl: HTMLDivElement, note: NoteI) {
+  Ttbutton?: HTMLElement // used in moreMenu.openLabelMenu
+  openTooltip(button: HTMLElement, tooltipEl: HTMLDivElement, note: NoteI) {
     this.activeNote = note
     this.Shared.note.id = note.id!
     this.Ttbutton = button

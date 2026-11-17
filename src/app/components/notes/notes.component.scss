@@ -936,7 +936,8 @@
         width: 100%;
         justify-content: space-around;
 
-        > div {
+        > div,
+        > button {
           height: 28px;
           width: 28px;
           margin: 0 2px;
@@ -964,6 +965,33 @@
       display: flex !important;
       opacity: 1 !important;
       pointer-events: auto;
+    }
+  }
+}
+
+@media (max-width: 1024px), (pointer: coarse) {
+  .note-container.drawing-card {
+    .icons-container.min:not(.archive-actions):not(.trash-actions),
+    &:hover .icons-container.min:not(.archive-actions):not(.trash-actions) {
+      display: flex !important;
+      opacity: 1 !important;
+      pointer-events: auto;
+    }
+
+    .icons-container.min .icons {
+      > div,
+      > button {
+        flex: 0 0 44px;
+        height: 44px;
+        margin: 0;
+        width: 44px;
+      }
+
+      > .colab,
+      > .color,
+      > .image {
+        display: none;
+      }
     }
   }
 }
