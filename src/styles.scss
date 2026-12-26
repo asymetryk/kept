@@ -859,6 +859,7 @@ app-navbar .user-pic-container:hover::after {
 
 .icons-container .icons>div,
 .icons-container .icons>button.undo,
+app-notes .icons-container .icons>button,
 .pin-icon,
 .access-mark {
   appearance: none;
@@ -873,6 +874,7 @@ app-navbar .user-pic-container:hover::after {
 
 .icons-container .icons>div::after,
 .icons-container .icons>button.undo::after,
+app-notes .icons-container .icons>button::after,
 .pin-icon::after,
 .access-mark::after {
   background-color: #5f6368;
@@ -887,6 +889,7 @@ app-navbar .user-pic-container:hover::after {
 
 .icons-container .icons>div:hover,
 .icons-container .icons>button.undo:hover,
+app-notes .icons-container .icons>button:hover,
 .pin-icon:hover,
 .access-mark:hover {
   opacity: 0.87 !important;
@@ -898,13 +901,15 @@ app-navbar .user-pic-container:hover::after {
 
 body:not(.light-theme) .icons-container .icons>div:not(.disabled)::after,
 body:not(.light-theme) .icons-container .icons>button.undo:not(:disabled)::after,
+body:not(.light-theme) app-notes .icons-container .icons>button:not(:disabled)::after,
 body:not(.light-theme) .pin-icon::after,
 body:not(.light-theme) .access-mark::after {
   background-color: #bdc1c6;
 }
 
 body:not(.light-theme) .icons-container .icons>div:not(.disabled),
-body:not(.light-theme) .icons-container .icons>button.undo:not(:disabled) {
+body:not(.light-theme) .icons-container .icons>button.undo:not(:disabled),
+body:not(.light-theme) app-notes .icons-container .icons>button:not(:disabled) {
   opacity: 0.88 !important;
 }
 

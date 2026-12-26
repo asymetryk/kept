@@ -137,6 +137,7 @@
   <div #noteEl class="notes-layout" [class.list-layout]="Shared.noteViewType.value === 'list'">
     @for (note of visibleNotes(filteredNotes); track note.id) {
       <div #noteEL class="note-container"
+        [class.drawing-card]="note.images?.[0]?.id === 'drawing'"
         [attr.data-note-ink]="note.bgColor || hasRealBgImage(note.bgImage) ? noteTextColor(note) : null"
         [style.--note-ink]="note.bgColor || hasRealBgImage(note.bgImage) ? noteTextColor(note) : null" [class.selected]="Shared.isNoteSelected(note.id)"
         [class.note-dragging]="draggedNoteId === note.id" [class.sync-conflict]="note.syncConflict"
@@ -309,12 +310,13 @@
               <button type="button" class="rp-clear" (click)="clearReminder(note, $event)">{{ 'input.remove_reminder' | translate }}</button>
             </div>
           }
-          <div class="icons-container min">
+          <div class="icons-container min" (touchstart)="$event.stopPropagation()" (touchend)="$event.stopPropagation()">
             <div class="icons">
-              <div class="alarm H pop" [attr.data-pop]="'accessibility.remind_me' | translate"
+              <button type="button" class="alarm H pop" [attr.data-pop]="'accessibility.remind_me' | translate"
+                [attr.aria-label]="'accessibility.remind_me' | translate"
                 [class.alarm-active]="!!getActiveReminderForNote(note.id!)"
                 (mousedown)="$event.stopPropagation()" (click)="toggleReminderPicker(note, $event)">
-              </div>
+              </button>
               @if (pendingNoteDateConfirm?.note?.id === note.id) {
                 <div class="date-confirm-pill date-confirm-pill--note"
                   (mousedown)="$event.stopPropagation()" (click)="$event.stopPropagation()"
@@ -334,13 +336,14 @@
                 (click)="openTooltip(colorMenuTtBtn,colorMenuTt,note)" class="color H pop">
               </div>
               <div class="image H pop" [attr.data-pop]="'input.add_image' | translate" (click)="openModalForImage(noteEL,note,$event)"></div>
-              <div [ngClass]="note.archived ? 'unarchive' : 'archive'" class="H pop"
+              <button type="button" [ngClass]="note.archived ? 'unarchive' : 'archive'" class="H pop"
                 (click)="toggleArchive(note.id!,note.archived)"
-              [attr.data-pop]="note.archived ? ('accessibility.unarchive' | translate) : ('common.archive' | translate)"></div>
-              <div data-toolTipType="moreMenu" #moreMenuTtBtn
+                [attr.aria-label]="note.archived ? ('accessibility.unarchive' | translate) : ('common.archive' | translate)"
+                [attr.data-pop]="note.archived ? ('accessibility.unarchive' | translate) : ('common.archive' | translate)"></button>
+              <button type="button" data-toolTipType="moreMenu" #moreMenuTtBtn
                 (click)="openTooltip(moreMenuTtBtn,moreMenuTt,note)" class="more H pop"
-                [attr.data-pop]="'common.more' | translate">
-              </div>
+                [attr.data-pop]="'common.more' | translate" [attr.aria-label]="'common.more' | translate">
+              </button>
             </div>
           </div>
           @if (note.archived) {
